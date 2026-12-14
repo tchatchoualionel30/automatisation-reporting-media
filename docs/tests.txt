@@ -6,6 +6,6 @@ test_temoin (test_lot.Lot.test_temoin) ... ok
 test_verrou_et_rejeu (test_lot.Lot.test_verrou_et_rejeu) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.588s
+Ran 6 tests in 1.872s
 
 OK

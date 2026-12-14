@@ -1,0 +1,76 @@
+Display.SelectFolder Description: $'''Choisir le dossier extrait contenant run.py, data et pad''' IsTopMost: True SelectedFolder=> Racine ButtonPressed=> ChoixDossier
+IF ChoixDossier <> $'''OK''' THEN
+    EXIT Code: 0
+END
+SET Entrees TO $'''%Racine%\\data'''
+SET Manifeste TO $'''%Entrees%\\manifest.csv'''
+IF (Folder.IfFolderExists.DoesNotExist Path: Entrees) THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Lot bloqué''' Message: $'''Le sous-dossier data est introuvable.''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+Folder.GetFiles Folder: Entrees FileFilter: $'''*.csv''' IncludeSubfolders: False FailOnAccessDenied: True SortBy1: Folder.SortBy.NoSort SortDescending1: False SortBy2: Folder.SortBy.NoSort SortDescending2: False SortBy3: Folder.SortBy.NoSort SortDescending3: False Files=> Exports
+IF Exports.Count < 8 THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Lot bloqué''' Message: $'''Huit CSV sont requis dans data. Vérifier les quatre plateformes et les quatre référentiels.''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+IF (File.IfFile.Exists File: Manifeste) THEN
+    File.ReadTextFromFile.ReadText File: Manifeste Encoding: File.TextFileEncoding.UTF8 Content=> ContenuManifeste
+ELSE
+    Display.ShowMessageDialog.ShowMessage Title: $'''Lot bloqué''' Message: $'''Le fichier manifest.csv manque.''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+IF IsEmpty(ContenuManifeste) THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Lot bloqué''' Message: $'''Le manifeste est vide.''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+Scripting.RunDOSCommand.RunDOSCommand DOSCommandOrApplication: $'''python -X utf8 pad\\pilote.py initial''' WorkingDirectory: Racine StandardOutput=> Etat StandardError=> Erreur ExitCode=> CodeRetour
+IF CodeRetour <> 0 THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Échec du contrôle initial''' Message: $'''%Etat% %Erreur%''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+SET FichierRevue TO $'''%Racine%\\execution\\revue-pad.json'''
+SET FichierApercu TO $'''%Racine%\\execution\\apercu.json'''
+File.ReadTextFromFile.ReadText File: FichierRevue Encoding: File.TextFileEncoding.UTF8 Content=> JsonRevue
+Variables.ConvertJsonToCustomObject Json: JsonRevue CustomObject=> Revue
+SET Pret TO Revue['ok']
+SET Resume TO Revue['resume']
+IF Pret = False THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Lot incomplet. Appliquer les deux corrections fictives et rejouer ?''' Message: Resume Icon: Display.Icon.Question Buttons: Display.Buttons.YesNo DefaultButton: Display.DefaultButton.Button2 IsTopMost: True ButtonPressed=> Rejouer
+    IF Rejouer <> $'''Yes''' THEN
+        Scripting.RunDOSCommand.RunDOSCommand DOSCommandOrApplication: $'''python -X utf8 pad\\pilote.py refuser''' WorkingDirectory: Racine StandardOutput=> Etat StandardError=> Erreur ExitCode=> CodeRetour
+        EXIT Code: 0
+    END
+    Scripting.RunDOSCommand.RunDOSCommand DOSCommandOrApplication: $'''python -X utf8 pad\\pilote.py corriger''' WorkingDirectory: Racine StandardOutput=> Etat StandardError=> Erreur ExitCode=> CodeRetour
+    IF CodeRetour <> 0 THEN
+        Display.ShowMessageDialog.ShowMessage Title: $'''Reprise impossible''' Message: $'''%Etat% %Erreur%''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+        EXIT Code: 0
+    END
+    File.ReadTextFromFile.ReadText File: FichierRevue Encoding: File.TextFileEncoding.UTF8 Content=> JsonRevue
+    Variables.ConvertJsonToCustomObject Json: JsonRevue CustomObject=> Revue
+    SET Resume TO Revue['resume']
+END
+File.ReadTextFromFile.ReadText File: FichierApercu Encoding: File.TextFileEncoding.UTF8 Content=> JsonApercu
+Variables.ConvertJsonToCustomObject Json: JsonApercu CustomObject=> Apercu
+SET Complet TO Apercu['ok']
+SET Empreinte TO Apercu['empreinte']
+SET EmpreinteRevue TO Revue['empreinte']
+IF Empreinte <> EmpreinteRevue THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Décision suspendue''' Message: $'''Les empreintes du résumé et du rapport diffèrent. Reprendre le lot.''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+IF Complet <> True THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Des erreurs bloquantes subsistent''' Message: Resume Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+Display.ShowMessageDialog.ShowMessage Title: $'''Enregistrer ce rapport validé localement ? Aucun envoi.''' Message: Resume Icon: Display.Icon.Question Buttons: Display.Buttons.YesNo DefaultButton: Display.DefaultButton.Button2 IsTopMost: True ButtonPressed=> Decision
+IF Decision <> $'''Yes''' THEN
+    Scripting.RunDOSCommand.RunDOSCommand DOSCommandOrApplication: $'''python -X utf8 pad\\pilote.py refuser''' WorkingDirectory: Racine StandardOutput=> Etat StandardError=> Erreur ExitCode=> CodeRetour
+    EXIT Code: 0
+END
+File.WriteText File: $'''%Racine%\\execution\\accord-pad.txt''' TextToWrite: Empreinte AppendNewLine: False IfFileExists: File.IfFileExists.Overwrite Encoding: File.FileEncoding.UTF8
+Scripting.RunDOSCommand.RunDOSCommand DOSCommandOrApplication: $'''python -X utf8 pad\\pilote.py approuver''' WorkingDirectory: Racine StandardOutput=> Etat StandardError=> Erreur ExitCode=> CodeRetour
+IF CodeRetour <> 0 THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Validation refusée''' Message: $'''%Etat% %Erreur%''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
+    EXIT Code: 0
+END
+Display.ShowMessageDialog.ShowMessage Title: $'''Validation locale vérifiée''' Message: $'''%Racine%\\execution\\valides\\2026-11-29.json''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> Fermer
