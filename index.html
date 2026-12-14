@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validation du reporting média</title>
+<style>
+:root{--dark:#302637;--accent:#963355;--pale:#f9deea;--bg:#f4f6f7;--ink:#172632;--rule:#dfe6e9;--muted:#546574;--red:#af3e20;--ok:#086a56}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:white}
+main,.wrap{width:min(1290px,93%);margin:auto}
+header .wrap{padding-top:27px}
+header .top{display:flex;align-items:center;gap:15px}
+.brand{height:44px;width:44px;display:grid;place-items:center;background:var(--pale);border-radius:14px;color:var(--dark)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.4vw,36px);line-height:1.2;letter-spacing:-.04em;font-weight:650}
+h2{font-size:20px;letter-spacing:-.025em;font-weight:650;margin-bottom:5px}
+h3{font-size:16px;margin:12px 0 4px}
+p{color:var(--muted);max-width:83ch}
+small,.small{font-size:13px;color:var(--muted)}
+.top>small{margin-left:auto;text-align:right;color:white;opacity:.85}
+.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:650;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+nav{display:flex;gap:20px;margin-top:21px;overflow:auto}
+nav button{background:none;color:#ffffffc9;border:none;border-bottom:3px solid transparent;padding:10px 0 12px;border-radius:0;font-size:15px}
+nav button[aria-current="true"]{color:white;border-color:var(--pale)}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select{cursor:pointer;background:white;font-size:14px;font-weight:600;white-space:nowrap;border:1px solid var(--rule);padding:9px 14px;border-radius:8px;transition:box-shadow .12s}
+button:hover,select:hover{box-shadow:0 2px 6px #0001;filter:brightness(.96)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.primary{color:white;background:var(--accent);border-color:transparent}
+button.link{border:0;background:transparent;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e6a530}
+select{padding:9px 28px 9px 10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);max-width:100%}
+select{color:var(--ink)}
+#filters,.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+#filters{margin:20px auto}
+.tools{margin:12px 0}
+.grow{margin-left:auto}
+.grid{display:grid;gap:17px;grid-template-columns:1.18fr 1fr}
+.grid>*{min-width:0}
+.box,.metrics,.notice{background:#fff;border-radius:15px;border:1px solid var(--rule);padding:21px 24px;margin-bottom:16px;box-shadow:0 2px 4px #17263204}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.metrics>div+div{border-left:1px solid var(--rule);padding-left:20px}
+.metrics strong{display:block;font-size:clamp(26px,2.4vw,38px);font-weight:620;letter-spacing:-.045em;line-height:1.36;white-space:nowrap}
+.metrics>div:first-child strong{color:var(--accent)}
+.metrics b{font-size:14px;font-weight:600;color:var(--muted)}
+.notice{display:flex;align-items:center;gap:17px;justify-content:space-between;font-size:16px;background:var(--pale);color:var(--dark);border-color:transparent;padding:16px 21px}
+.warn{color:#883914;background:#fff0df}
+.badge{display:inline-block;font-size:12px;font-weight:650;border-radius:6px;padding:4px 8px;white-space:nowrap;background:var(--pale);color:var(--dark)}
+.badge.alert{background:#ffeadf;color:#92371d}
+.badge.ok{background:#def6ec;color:#146444}
+.table{max-height:430px;overflow:auto;margin-top:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#f1f5f6;color:#415969;font-weight:650;font-size:13px;z-index:1}
+td:first-child{font-weight:600}
+tbody tr:hover{background:#f8fafb}
+.row{margin:14px 0;display:grid;align-items:center;gap:10px;grid-template-columns:minmax(85px,1.15fr) 2fr auto}
+.track{background:#e8eef1;border-radius:4px;height:12px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.row strong{text-align:right}
+.big{font-size:42px;font-weight:650;letter-spacing:-.045em;color:var(--accent)}
+figure{margin:14px 0 0}
+figure svg{width:100%;display:block}
+footer{padding:20px 0 36px;color:var(--muted);font-size:13px}
+input[type=range]{accent-color:var(--accent);width:100%}
+ol{padding-left:18px}li{margin:9px 0}
+@media(max-width:860px){.grid{display:block}.top>small{display:none}.metrics{grid-template-columns:1fr 1fr}.metrics>div:nth-child(odd){padding:0;border-left:none}.metrics,.box{padding:16px}.notice{flex-wrap:wrap}.grow{margin-left:0}nav{gap:14px}.brand{display:none}.eyebrow{letter-spacing:.07em}}
+@media(max-width:430px){.metrics{gap:12px}.metrics>div+div{padding-left:10px}.metrics b{font-size:12px}.metrics strong{font-size:24px}.row{font-size:13px}}
+@media print{body{background:white}header{background:white;color:black}button,nav{display:none}.table{max-height:none;overflow:visible}.box{break-inside:avoid}}
+</style></head>
+<body><header><div class="wrap"><div class="top">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 25V17 M13 25V7 M21 25V13 M28 25V4"/></svg></div>
+<div><div class="eyebrow">Opérations média  /  Lot du 29 novembre 2026</div><h1>Validation du reporting média</h1></div>
+<small>Démonstration locale<br>Données métier simulées</small></div>
+<nav id="tabs" aria-label="Vues"></nav></div></header>
+<main><div id="filters"></div><div id="view" aria-live="polite"></div><footer>Données métier simulées. Les résultats décrivent seulement le scénario affiché.</footer></main>
+<script>
+"use strict";
+const D={"before":{"lot":"2026-11-29","version":"v1","ok":false,"controles":[{"source":"Aurore","attendues":5,"recues":5,"conformes":4,"etat":"À corriger"},{"source":"Canopée","attendues":5,"recues":5,"conformes":4,"etat":"À corriger"},{"source":"Delta","attendues":5,"recues":5,"conformes":5,"etat":"Complet"},{"source":"Quartz","attendues":5,"recues":5,"conformes":5,"etat":"Complet"}],"admis":[{"source":"Aurore","ligne":"R41-1","campagne":"Aurore-01","id":"M01","date":"2026-11-29","impressions":3263,"clics":197,"devise":"EUR","cout":41.43,"taux":1.0,"eur":41.43},{"source":"Aurore","ligne":"R41-2","campagne":"Aurore-02","id":"M02","date":"2026-11-29","impressions":3784,"clics":129,"devise":"EUR","cout":97.98,"taux":1.0,"eur":97.98},{"source":"Aurore","ligne":"R41-3","campagne":"Aurore-03","id":"M03","date":"2026-11-29","impressions":7721,"clics":0,"devise":"EUR","cout":73.77,"taux":1.0,"eur":73.77},{"source":"Aurore","ligne":"R41-4","campagne":"Aurore-04","id":"M04","date":"2026-11-29","impressions":6947,"clics":76,"devise":"EUR","cout":76.34,"taux":1.0,"eur":76.34},{"source":"Canopée","ligne":"R41-1","campagne":"Canopée-06","id":"M06","date":"2026-11-29","impressions":5098,"clics":143,"devise":"USD","cout":67.7,"taux":0.8998,"eur":60.92},{"source":"Canopée","ligne":"R41-2","campagne":"Canopée-07","id":"M07","date":"2026-11-29","impressions":7604,"clics":90,"devise":"USD","cout":139.45,"taux":0.8998,"eur":125.48},{"source":"Canopée","ligne":"R41-3","campagne":"Canopée-08","id":"M08","date":"2026-11-29","impressions":4252,"clics":189,"devise":"USD","cout":41.8,"taux":0.8998,"eur":37.61},{"source":"Canopée","ligne":"R41-4","campagne":"Canopée-09","id":"M09","date":"2026-11-29","impressions":4573,"clics":4,"devise":"USD","cout":36.93,"taux":0.8998,"eur":33.23},{"source":"Delta","ligne":"R41-0","campagne":"Delta-00","id":"M00","date":"2026-11-29","impressions":1538,"clics":79,"devise":"GBP","cout":44.12,"taux":1.149,"eur":50.69},{"source":"Delta","ligne":"R41-1","campagne":"Delta-01","id":"M01","date":"2026-11-29","impressions":6873,"clics":184,"devise":"GBP","cout":95.23,"taux":1.149,"eur":109.42},{"source":"Delta","ligne":"R41-2","campagne":"Delta-02","id":"M02","date":"2026-11-29","impressions":5306,"clics":105,"devise":"GBP","cout":108.42,"taux":1.149,"eur":124.57},{"source":"Delta","ligne":"R41-3","campagne":"Delta-03","id":"M03","date":"2026-11-29","impressions":7744,"clics":147,"devise":"GBP","cout":97.08,"taux":1.149,"eur":111.54},{"source":"Delta","ligne":"R41-4","campagne":"Delta-04","id":"M04","date":"2026-11-29","impressions":2026,"clics":81,"devise":"GBP","cout":42.08,"taux":1.149,"eur":48.35},{"source":"Quartz","ligne":"R41-0","campagne":"Quartz-05","id":"M05","date":"2026-11-29","impressions":1522,"clics":138,"devise":"EUR","cout":144.75,"taux":1.0,"eur":144.75},{"source":"Quartz","ligne":"R41-1","campagne":"Quartz-06","id":"M06","date":"2026-11-29","impressions":8656,"clics":17,"devise":"EUR","cout":39.87,"taux":1.0,"eur":39.87},{"source":"Quartz","ligne":"R41-2","campagne":"Quartz-07","id":"M07","date":"2026-11-29","impressions":1259,"clics":73,"devise":"EUR","cout":107.34,"taux":1.0,"eur":107.34},{"source":"Quartz","ligne":"R41-3","campagne":"Quartz-08","id":"M08","date":"2026-11-29","impressions":2474,"clics":196,"devise":"EUR","cout":96.98,"taux":1.0,"eur":96.98},{"source":"Quartz","ligne":"R41-4","campagne":"Quartz-09","id":"M09","date":"2026-11-29","impressions":7273,"clics":164,"devise":"EUR","cout":52.18,"taux":1.0,"eur":52.18}],"rejets":[{"source":"Aurore","lot":"2026-11-29","ligne":"R41-0","date":"29/11/2026","campagne":"Nouveau libellé","impressions":"7113","clics":"34","cout":"113,27","devise":"EUR","motif":"Campagne non mappée"},{"source":"Canopée","lot":"2026-11-29","ligne":"R41-0","date":"2026-11-29","campagne":"Canopée-05","impressions":"5362","clics":"180","cout":"92.29","devise":"CHF","motif":"Taux de change absent"}],"rapprochement":[{"devise":"CHF","brut":92.29,"accepte":0.0,"quarantaine":92.29},{"devise":"EUR","brut":843.91,"accepte":730.64,"quarantaine":113.27},{"devise":"GBP","brut":386.93,"accepte":386.93,"quarantaine":0.0},{"devise":"USD","brut":285.88,"accepte":285.88,"quarantaine":0.0}],"campagnes":[{"id":"M00","impressions":1538,"clics":79,"eur":50.69,"budget":98.0,"ecart":-47.31,"cpc":0.64},{"id":"M01","impressions":10136,"clics":381,"eur":150.85,"budget":196.0,"ecart":-45.15,"cpc":0.4},{"id":"M02","impressions":9090,"clics":234,"eur":222.55,"budget":186.0,"ecart":36.55,"cpc":0.95},{"id":"M03","impressions":15465,"clics":147,"eur":185.31,"budget":227.0,"ecart":-41.69,"cpc":1.26},{"id":"M04","impressions":8973,"clics":157,"eur":124.69,"budget":129.0,"ecart":-4.31,"cpc":0.79},{"id":"M05","impressions":1522,"clics":138,"eur":144.75,"budget":178.0,"ecart":-33.25,"cpc":1.05},{"id":"M06","impressions":13754,"clics":160,"eur":100.79,"budget":206.0,"ecart":-105.21,"cpc":0.63},{"id":"M07","impressions":8863,"clics":163,"eur":232.82,"budget":182.0,"ecart":50.82,"cpc":1.43},{"id":"M08","impressions":6726,"clics":385,"eur":134.59,"budget":142.0,"ecart":-7.41,"cpc":0.35},{"id":"M09","impressions":11846,"clics":168,"eur":85.41,"budget":117.0,"ecart":-31.59,"cpc":0.51}],"empreinte":"8b2f1d86e56f985e76299d74e6a8ed375e993fdded7c8947ba0175bb057eeb6c"},"after":{"lot":"2026-11-29","version":"v2","ok":true,"controles":[{"source":"Aurore","attendues":5,"recues":5,"conformes":5,"etat":"Complet"},{"source":"Canopée","attendues":5,"recues":5,"conformes":5,"etat":"Complet"},{"source":"Delta","attendues":5,"recues":5,"conformes":5,"etat":"Complet"},{"source":"Quartz","attendues":5,"recues":5,"conformes":5,"etat":"Complet"}],"admis":[{"source":"Aurore","ligne":"R41-0","campagne":"Nouveau libellé","id":"M00","date":"2026-11-29","impressions":7113,"clics":34,"devise":"EUR","cout":113.27,"taux":1.0,"eur":113.27},{"source":"Aurore","ligne":"R41-1","campagne":"Aurore-01","id":"M01","date":"2026-11-29","impressions":3263,"clics":197,"devise":"EUR","cout":41.43,"taux":1.0,"eur":41.43},{"source":"Aurore","ligne":"R41-2","campagne":"Aurore-02","id":"M02","date":"2026-11-29","impressions":3784,"clics":129,"devise":"EUR","cout":97.98,"taux":1.0,"eur":97.98},{"source":"Aurore","ligne":"R41-3","campagne":"Aurore-03","id":"M03","date":"2026-11-29","impressions":7721,"clics":0,"devise":"EUR","cout":73.77,"taux":1.0,"eur":73.77},{"source":"Aurore","ligne":"R41-4","campagne":"Aurore-04","id":"M04","date":"2026-11-29","impressions":6947,"clics":76,"devise":"EUR","cout":76.34,"taux":1.0,"eur":76.34},{"source":"Canopée","ligne":"R41-0","campagne":"Canopée-05","id":"M05","date":"2026-11-29","impressions":5362,"clics":180,"devise":"CHF","cout":92.29,"taux":1.06,"eur":97.83},{"source":"Canopée","ligne":"R41-1","campagne":"Canopée-06","id":"M06","date":"2026-11-29","impressions":5098,"clics":143,"devise":"USD","cout":67.7,"taux":0.8998,"eur":60.92},{"source":"Canopée","ligne":"R41-2","campagne":"Canopée-07","id":"M07","date":"2026-11-29","impressions":7604,"clics":90,"devise":"USD","cout":139.45,"taux":0.8998,"eur":125.48},{"source":"Canopée","ligne":"R41-3","campagne":"Canopée-08","id":"M08","date":"2026-11-29","impressions":4252,"clics":189,"devise":"USD","cout":41.8,"taux":0.8998,"eur":37.61},{"source":"Canopée","ligne":"R41-4","campagne":"Canopée-09","id":"M09","date":"2026-11-29","impressions":4573,"clics":4,"devise":"USD","cout":36.93,"taux":0.8998,"eur":33.23},{"source":"Delta","ligne":"R41-0","campagne":"Delta-00","id":"M00","date":"2026-11-29","impressions":1538,"clics":79,"devise":"GBP","cout":44.12,"taux":1.149,"eur":50.69},{"source":"Delta","ligne":"R41-1","campagne":"Delta-01","id":"M01","date":"2026-11-29","impressions":6873,"clics":184,"devise":"GBP","cout":95.23,"taux":1.149,"eur":109.42},{"source":"Delta","ligne":"R41-2","campagne":"Delta-02","id":"M02","date":"2026-11-29","impressions":5306,"clics":105,"devise":"GBP","cout":108.42,"taux":1.149,"eur":124.57},{"source":"Delta","ligne":"R41-3","campagne":"Delta-03","id":"M03","date":"2026-11-29","impressions":7744,"clics":147,"devise":"GBP","cout":97.08,"taux":1.149,"eur":111.54},{"source":"Delta","ligne":"R41-4","campagne":"Delta-04","id":"M04","date":"2026-11-29","impressions":2026,"clics":81,"devise":"GBP","cout":42.08,"taux":1.149,"eur":48.35},{"source":"Quartz","ligne":"R41-0","campagne":"Quartz-05","id":"M05","date":"2026-11-29","impressions":1522,"clics":138,"devise":"EUR","cout":144.75,"taux":1.0,"eur":144.75},{"source":"Quartz","ligne":"R41-1","campagne":"Quartz-06","id":"M06","date":"2026-11-29","impressions":8656,"clics":17,"devise":"EUR","cout":39.87,"taux":1.0,"eur":39.87},{"source":"Quartz","ligne":"R41-2","campagne":"Quartz-07","id":"M07","date":"2026-11-29","impressions":1259,"clics":73,"devise":"EUR","cout":107.34,"taux":1.0,"eur":107.34},{"source":"Quartz","ligne":"R41-3","campagne":"Quartz-08","id":"M08","date":"2026-11-29","impressions":2474,"clics":196,"devise":"EUR","cout":96.98,"taux":1.0,"eur":96.98},{"source":"Quartz","ligne":"R41-4","campagne":"Quartz-09","id":"M09","date":"2026-11-29","impressions":7273,"clics":164,"devise":"EUR","cout":52.18,"taux":1.0,"eur":52.18}],"rejets":[],"rapprochement":[{"devise":"CHF","brut":92.29,"accepte":92.29,"quarantaine":0.0},{"devise":"EUR","brut":843.91,"accepte":843.91,"quarantaine":0.0},{"devise":"GBP","brut":386.93,"accepte":386.93,"quarantaine":0.0},{"devise":"USD","brut":285.88,"accepte":285.88,"quarantaine":0.0}],"campagnes":[{"id":"M00","impressions":8651,"clics":113,"eur":163.96,"budget":98.0,"ecart":65.96,"cpc":1.45},{"id":"M01","impressions":10136,"clics":381,"eur":150.85,"budget":196.0,"ecart":-45.15,"cpc":0.4},{"id":"M02","impressions":9090,"clics":234,"eur":222.55,"budget":186.0,"ecart":36.55,"cpc":0.95},{"id":"M03","impressions":15465,"clics":147,"eur":185.31,"budget":227.0,"ecart":-41.69,"cpc":1.26},{"id":"M04","impressions":8973,"clics":157,"eur":124.69,"budget":129.0,"ecart":-4.31,"cpc":0.79},{"id":"M05","impressions":6884,"clics":318,"eur":242.58,"budget":178.0,"ecart":64.58,"cpc":0.76},{"id":"M06","impressions":13754,"clics":160,"eur":100.79,"budget":206.0,"ecart":-105.21,"cpc":0.63},{"id":"M07","impressions":8863,"clics":163,"eur":232.82,"budget":182.0,"ecart":50.82,"cpc":1.43},{"id":"M08","impressions":6726,"clics":385,"eur":134.59,"budget":142.0,"ecart":-7.41,"cpc":0.35},{"id":"M09","impressions":11846,"clics":168,"eur":85.41,"budget":117.0,"ecart":-31.59,"cpc":0.51}],"empreinte":"f5981b4d0a0665cc53a03d2f5a55e17a66da7e88324a9ea75f2aba8bc05a3486"},"history":[{"lot":"2026-10-19","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-20","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-21","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-22","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-23","admis":19,"rejets":1,"complet":0,"incident":"Aurore À corriger"},{"lot":"2026-10-24","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-25","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-26","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-27","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-28","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-29","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-30","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-10-31","admis":15,"rejets":0,"complet":0,"incident":"Quartz Vide"},{"lot":"2026-11-01","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-02","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-03","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-04","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-05","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-06","admis":20,"rejets":1,"complet":0,"incident":"Canopée À corriger"},{"lot":"2026-11-07","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-08","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-09","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-10","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-11","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-12","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-13","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-14","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-15","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-16","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-17","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-18","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-19","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-20","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-21","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-22","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-23","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-24","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-25","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-26","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-27","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-28","admis":20,"rejets":0,"complet":1,"incident":""},{"lot":"2026-11-29","admis":18,"rejets":2,"complet":0,"incident":"Aurore À corriger / Canopée À corriger"}]}, tabs=["Console du lot", "Rapport média", "Processus", "Historique"];
+const $=id=>document.getElementById(id);
+const fmt=(x,n=0)=>x==null||!Number.isFinite(+x)?"N/D":(+x).toLocaleString('fr-FR',{maximumFractionDigits:n,minimumFractionDigits:n});
+const pct=(x,y,n=1)=>y?fmt(100*x/y,n)+' %':'N/D';
+const sum=(a,k)=>a.reduce((s,r)=>s+Number(r[k]),0);
+const uniq=(a,k)=>[...new Set(a.map(r=>r[k]))].sort();
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const tag=(s,type='')=>'<span class="badge '+type+'">'+esc(s)+'</span>';
+const btn=(s,fn,c='')=>'<button class="'+c+'" onclick="'+esc(fn)+'">'+s+'</button>';
+const box=(title,desc,body)=>'<section class="box"><h2>'+title+'</h2><p>'+desc+'</p>'+body+'</section>';
+const grid=(a,b)=>'<div class="grid">'+a+b+'</div>';
+const notice=(s,action='',bad=false)=>'<div class="notice '+(bad?'warn':'')+'"><div>'+s+'</div>'+action+'</div>';
+const kpis=(...items)=>'<div class="metrics">'+items.map(([t,v,d])=>'<div><b>'+t+'</b><strong>'+v+'</strong><small>'+d+'</small></div>').join('')+'</div>';
+const bar=(label,value,total,display,color='var(--accent)')=>'<div class="row"><span>'+label+'</span><div class="track"><i style="width:'+Math.min(100,total?100*value/total:0)+'%;background:'+color+'"></i></div><strong>'+display+'</strong></div>';
+const table=(cols,rows)=>'<div class="table"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p>Aucune ligne pour cette sélection.</p>')+'</div>';
+const select=(key,label,values)=>'<label>'+label+'<select id="'+key+'" onchange="set(\''+key+'\',this.value)">'+values.map(x=>'<option '+(x===state[key]?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>';
+function download(name,rows){
+ if(!rows.length)return;
+ const cell=x=>'"'+String(x??'').replaceAll('"','""')+'"';
+ const file=new Blob(['\ufeff'+[Object.keys(rows[0]),...rows.map(r=>Object.values(r))].map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+let page=0, exported=[];
+function set(k,v){state[k]=v;render()}
+function go(i){page=i;render()}
+function render(){
+ $('tabs').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===page)+'" onclick="go('+i+')">'+t+'</button>').join('');
+ draw()
+}
+const state={version:'Lot initial',campaign:'Toutes',approved:false};
+const euro=x=>x==null?'N/D':fmt(x,2)+' €';
+function correct(){state.version='Lot corrigé';state.approved=false;state.campaign='Toutes';go(0)}
+function approve(){if(state.version==='Lot corrigé'&&D.after.ok){state.approved=true;go(1)}}
+function change(v){state.version=v;state.approved=false;state.campaign='Toutes';render()}
+function draw(){
+ const r=state.version==='Lot initial'?D.before:D.after,ok=r.ok,approved=state.approved&&ok;
+ const y=r.admis.length,n=r.rejets.length;
+ const full=r.controles.filter(x=>x.etat==='Complet').length;
+ const duration=[['Réception des quatre exports','Opérations',8,2],['Normalisation et change','Analyste',15,2],['Contrôle des exceptions','Analyste',12,5],['Relecture et validation','Responsable média',10,5]];
+ $('filters').innerHTML=select('version','Version du lot',['Lot initial','Lot corrigé']).replace("set('version',this.value)","change(this.value)")+(page===1?select('campaign','Campagne',['Toutes',...uniq(r.campagnes,'id')]):'')+'<div class="grow">'+tag('Empreinte '+r.empreinte.slice(0,12))+' '+btn('Recommencer',"change('Lot initial');go(0)")+'</div>';
+ const status=notice(approved?'<b>Validation locale simulée.</b> Le rapport corrigé peut être téléchargé.':ok?'<b>Contrôles réussis.</b> Le responsable média doit encore approuver le lot.':'<b>Validation bloquée.</b> Corriger le libellé et le taux de change avant de rejouer.',approved?btn('Voir le rapport','go(1)','primary'):ok?btn('Simuler l’approbation','approve()','primary'):btn('Corriger et rejouer','correct()','primary'),!ok);
+ if(page===0){
+ $('view').innerHTML=kpis(['Lignes admissibles',y+' / '+(y+n),'Prévisualisation du lot'],['Rapports conformes',full+' / 4','Contrôle du manifeste'],['Anomalies bloquantes',n,pct(n,y+n)+' des lignes reçues'],['Mapping',r.version,ok?'Deux correctifs appliqués':'Référentiel initial'])+status+
+ grid(box('Contrôle des plateformes','Les quatre fichiers sont obligatoires pour la validation.',table(['Plateforme','Attendues','Reçues','Admissibles','Contrôle'],r.controles.map(x=>[x.source,x.attendues,x.recues,x.conformes,tag(x.etat,x.etat==='Complet'?'ok':'alert')]))),box('Montants par devise','Contrôle en devise d’origine avant la conversion en euros.',table(['Devise','Source','Admis','En attente'],r.rapprochement.map(x=>[x.devise,fmt(x.brut,2),fmt(x.accepte,2),fmt(x.quarantaine,2)]))+'<div class="tools">'+btn('Examiner le rapport','go(1)')+'</div>'))+
+ box(ok?'Corrections appliquées':'Lignes en quarantaine','Les lignes d’origine restent dans les fichiers de simulation.',table(['Plateforme','Ligne','Campagne','Anomalie','Correction'],D.before.rejets.map(x=>[x.source,x.ligne,x.campagne,x.motif,x.devise==='CHF'?'1 CHF vaut 1,06 € dans la simulation':'Associer à M00'])));
+ }else if(page===1){
+ let a=r.campagnes.filter(x=>state.campaign==='Toutes'||state.campaign===x.id);
+ let detail=r.admis.filter(x=>state.campaign==='Toutes'||state.campaign===x.id);
+ let max=Math.max(...a.map(x=>x.eur)),spend=sum(a,'eur'),clicks=sum(a,'clics');
+ exported=approved?a:[];
+ $('view').innerHTML=status+kpis(['Dépenses admissibles',euro(spend),approved?'Validées dans la simulation':'En prévisualisation'],['Impressions',fmt(sum(a,'impressions')),'Expositions simulées'],['Clics',fmt(clicks),'Sur les lignes retenues'],['Coût par clic',clicks?euro(spend/clicks):'N/D','Dépenses divisées par clics'],['Écart au budget',euro(sum(a,'ecart')),'Dépenses moins cible'])+
+ grid(box('Dépenses par campagne','Montants convertis en euros.',a.slice().sort((x,y)=>y.eur-x.eur).map(x=>bar(x.id,x.eur,max,euro(x.eur))).join('')),box('Budget et coût par clic','Une seule cible par campagne pour le jour sélectionné.',table(['ID','Budget','Écart','CPC'],a.map(x=>[x.id,euro(x.budget),euro(x.ecart),euro(x.cpc)]))+(approved?'<div class="tools">'+btn('Télécharger le rapport',"download('rapport-v2',exported)",'primary')+'</div>':'')))+box('Audit des dépenses','La conversion est arrondie au centime par ligne.',table(['Source','Ligne','Libellé','ID','Coût','Devise','Taux','Euros'],detail.map(x=>[x.source,x.ligne,x.campagne,x.id,fmt(x.cout,2),x.devise,fmt(x.taux,4),euro(x.eur)])));
+ }else if(page===2){
+ $('view').innerHTML=notice('<b>Temps humain hypothétique sur le même lot.</b> Les durées sont des hypothèses de démonstration.')+
+ grid(box('Étapes de travail','Responsabilités et minutes actives par lot.',table(['Étape','Responsable','Manuel','Assisté'],duration)),box('Charge humaine simulée','Le contrôle humain reste obligatoire.',bar('Manuel',45,45,'45 min','#755278')+bar('Assisté',14,45,'14 min')+'<div class="big">31 min</div><p>de différence théorique. Aucune durée client n’a été mesurée.</p>'))+box('Exécution sur poste local','Prototype ETL, pas RPA. La console rejoue deux états calculés par Python.','<ol><li>Contrôler le manifeste puis traiter les quatre sources.</li><li>Isoler les rejets et comparer les montants dans chaque devise.</li><li>Rejouer les corrections sous une nouvelle version.</li><li>Valider la bonne empreinte et écrire uniquement dans le dossier local.</li></ol>');
+ }else{
+ let h=D.history;
+ $('view').innerHTML=kpis(['Lots complets',pct(sum(h,'complet'),h.length),sum(h,'complet')+' lots sur '+h.length],['Lots bloqués',h.length-sum(h,'complet'),'Avant correction'],['Lignes isolées',sum(h,'rejets'),'Les fichiers vides sont comptés à part'])+box('Historique initial sur six semaines','Le rejeu du lot du 29 novembre ne réécrit pas cet historique.',table(['Jour','Admissibles','Rejets','Statut','Incident'],h.slice().reverse().map(x=>[x.lot,x.admis,x.rejets,x.complet?tag('Complet','ok'):tag('Bloqué','alert'),x.incident||'—'])));
+ }
+}
+
+
+
+
+render()
+</script></body></html>
